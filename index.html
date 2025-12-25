@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Kalkulus - Raihan Ahmad</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 450px;
+            text-align: center;
+        }
+        .header {
+            border-bottom: 2px solid #eee;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+        }
+        .header h1 { font-size: 1.5rem; color: #2c3e50; margin: 0; }
+        .header p { font-size: 0.9rem; color: #7f8c8d; margin: 5px 0 0; }
+        
+        .section-title {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #95a5a6;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        .input-group { margin-bottom: 1.5rem; text-align: left; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #34495e; font-size: 0.9rem; }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        /* Layout Aritmatika */
+        .arithmetic-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .buttons { display: flex; gap: 8px; margin-top: 0.5rem; flex-wrap: wrap; }
+        button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+            color: white;
+        }
+        
+        /* Warna Tombol */
+        .btn-arith { background-color: #f39c12; }
+        .btn-arith:hover { background-color: #e67e22; }
+        .btn-turunan { background-color: #3498db; }
+        .btn-turunan:hover { background-color: #2980b9; }
+        .btn-integral { background-color: #2ecc71; }
+        .btn-integral:hover { background-color: #27ae60; }
+        
+        .result-box {
+            margin-top: 1.5rem;
+            padding: 15px;
+            background-color: #ebf5fb;
+            border-left: 5px solid #3498db;
+            text-align: left;
+            min-height: 50px;
+        }
+        #output { 
+            font-family: 'Courier New', Courier, monospace; 
+            font-weight: bold; 
+            color: #2c3e50; 
+            margin-top: 5px;
+            word-break: break-all;
+        }
+        hr { border: 0; border-top: 1px solid #eee; margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Kalkulator Raihan</h1>
+        <p><strong>Nama:</strong> Raihan Ahmad Firdaus Rukmana</p>
+        <p><strong>NIM:</strong> 411251096</p>
+    </div>
+
+    <div class="input-group">
+        <span class="section-title">Aritmatika Dasar</span>
+        <div class="arithmetic-inputs">
+            <input type="number" id="num1" placeholder="Angka 1">
+            <input type="number" id="num2" placeholder="Angka 2">
+        </div>
+        <div class="buttons">
+            <button class="btn-arith" onclick="hitungDasar('+')">+</button>
+            <button class="btn-arith" onclick="hitungDasar('-')">-</button>
+            <button class="btn-arith" onclick="hitungDasar('*')">×</button>
+            <button class="btn-arith" onclick="hitungDasar('/')">÷</button>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="input-group">
+        <span class="section-title">Kalkulus Simbolik</span>
+        <label for="formula">Masukkan Fungsi f(x):</label>
+        <input type="text" id="formula" placeholder="Contoh: x^2 + 5x" value="x^2 + 3x">
+        <div class="buttons">
+            <button class="btn-turunan" onclick="hitung('turunan')">Turunan (d/dx)</button>
+            <button class="btn-integral" onclick="hitung('integral')">Integral (∫ dx)</button>
+        </div>
+    </div>
+
+    <div class="result-box">
+        <small id="label-hasil">Hasil:</small>
+        <div id="output">Silahkan operasikan...</div>
+    </div>
+</div>
+
+<script>
+    // Fungsi Aritmatika Dasar
+    function hitungDasar(operator) {
+        const n1 = parseFloat(document.getElementById('num1').value);
+        const n2 = parseFloat(document.getElementById('num2').value);
+        const output = document.getElementById('output');
+        const label = document.getElementById('label-hasil');
+
+        if (isNaN(n1) || isNaN(n2)) {
+            output.innerText = "Masukkan kedua angka!";
+            return;
+        }
+
+        let hasil;
+        label.innerText = "Hasil Aritmatika:";
+
+        switch(operator) {
+            case '+': hasil = n1 + n2; break;
+            case '-': hasil = n1 - n2; break;
+            case '*': hasil = n1 * n2; break;
+            case '/': 
+                hasil = n2 !== 0 ? n1 / n2 : "Error (Pembagi 0)"; 
+                break;
+        }
+        output.innerText = hasil;
+    }
+
+    // Fungsi Kalkulus
+    function hitung(tipe) {
+        const formula = document.getElementById('formula').value;
+        const output = document.getElementById('output');
+        const label = document.getElementById('label-hasil');
+
+        try {
+            if (tipe === 'turunan') {
+                const hasil = math.derivative(formula, 'x').toString();
+                label.innerText = "Hasil Turunan f'(x):";
+                output.innerText = hasil;
+            } else {
+                label.innerText = "Hasil Integral ∫ f(x) dx:";
+                output.innerText = "Integral simbolik memerlukan library tambahan.";
+            }
+        } catch (error) {
+            output.innerText = "Error: Cek format fungsi.";
+        }
+    }
+</script>
+
+</body>
+</html>
